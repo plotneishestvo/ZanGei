@@ -2,7 +2,7 @@
 
 ZanGei is an experimental **8HP / 3U mono analog bucket-brigade delay**. A bucket-brigade device (BBD) transfers sampled analog charge under a two-phase clock; it is not a digital audio delay. The design favours texture, modulation and feedback character over transparent reproduction. It was inspired by the [Erica Synths EDU BBD project](https://www.ericasynths.lv/shop/diy-kits-1/edu-diy-bbd/).
 
-**Implementation authority:** [`schematics/BBD_Buffer.kicad_pro`](../schematics/BBD_Buffer.kicad_pro), its root schematic and seven linked electrical sheets. This document describes that topology, not a hardware-tested specification. Complete assembly, calibration and performance measurements remain outstanding.
+**Design source:** [`schematics/BBD_Buffer.kicad_pro`](../schematics/BBD_Buffer.kicad_pro), its root schematic and seven linked electrical sheets. This document describes the circuit, not a measured performance specification.
 
 ## Audio path
 
@@ -39,7 +39,7 @@ INHIBIT CV controls the CD4046 inhibit input. Stopping its oscillator is not a d
 | RV701 | INPUT | Level sent into the delay/feedback summer; dry tap remains independent |
 | RV301 / J302 | TIME / TIME CV | Shared delay-clock control |
 | SW201 | PARALLEL / SERIES | Select the second BBD's input source |
-| RV401 | Tap blend | Balance first and second reconstructed delay branches |
+| RV401 | WET BLEND | Balance the two delay branches; fully clockwise selects BBD1 (shorter) on the first build |
 | RV402 | CHARACTER | Coupled feedback pre-filter and drive |
 | RV404 | AMOUNT | Feedback level after drive |
 | RV801 | DRY/WET | Final output blend |
@@ -57,10 +57,7 @@ A 2×3 interconnect carries local power and a 2×6 interconnect carries signals.
 
 ## Validation boundary
 
-- Breadboard work and simulations informed the circuit; these do not constitute testing of the assembled module.
-- Schematic connectivity and routed-board checks are distinct from analog performance and safety qualification.
-- Existing opposite-face PTH/courtyard interactions and crowded silkscreen remain documented prototype constraints. Zero local opens is not clean full DRC or proof of solder access.
-- Component models include conservative envelopes and generic families. Connector engagement must use the selected long-post dimensions rather than the ordinary header models currently attached in KiCad.
-- Panel seating, trimmed leads, connector insertion, spacer isolation and final case depth require physical checks. Protected/current-limited commissioning must precede ordinary rack use.
+- One hand-soldered v0.1 produced dry and delayed audio in a Eurorack case. This was a first listening test, not calibration or qualification of clock timing, noise, feedback or the full operating range.
+- Two-sided solder access and panel fit were real build constraints. See the [assembly guide](../assembly/v0.1/README.md) for workarounds and the [routing notes](../schematics/routing/README.md) for known layout findings.
 
 See the [build notes](BUILD.md), [current BOM](../bom/v0.1/BOM.md) and [datasheet index](datasheets/README.md). No unpublished design notebook is required to understand or open the public design.

@@ -4,7 +4,7 @@ Quantities are for **one module: 157 schematic components in 64 groups**, plus t
 
 - [Grouped CSV](BOM_GROUPED.csv): quantities, exact schematic values, selected parts and footprints.
 - [Per-reference CSV](BOM_PER_REFERENCE.csv): one row per schematic position, with its exact value, footprint and PCB.
-- [Build and power precautions](../../docs/BUILD.md), [assembly access](../../schematics/assembly/README.md) and [panel fit](../../mechanical/README.md).
+- [Assembly order and placement maps](../../assembly/v0.1/README.md), [build and power precautions](../../docs/BUILD.md) and [panel fit](../../mechanical/README.md).
 
 The PCB is mostly through-hole. **Q601 (SOT-23), F603 (1206 PTC) and FB601 (1206 ferrite) are SMD.** U201 V3205SD has a special spaced eight-lead package using a 16-position socket pattern. Do not substitute ordinary DIP8.
 

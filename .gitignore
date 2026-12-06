@@ -37,6 +37,8 @@ fp-info-cache
 !/bom/v0.1/BOM_GROUPED.csv
 !/bom/v0.1/BOM_PER_REFERENCE.csv
 !/schematics/assembly/Solder_Access_Review.csv
+!/assembly/v0.1/CORE-assembly.csv
+!/assembly/v0.1/CONTROL-assembly.csv
 
 # Archived Backups (KiCad 6.0)
 **/*-backups/*.zip

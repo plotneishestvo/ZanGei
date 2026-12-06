@@ -1,5 +1,7 @@
 # ZanGei v0.1 — printable front-panel fit prototype
 
+**First-build result:** the panel did not fit the hand-soldered CONTROL board because some controls sat slightly off-centre. Treat these files as fit-test tooling, not a production panel. Align the actual hardware against the panel before finishing the solder joints; see the [assembly guide](../assembly/v0.1/README.md).
+
 ## Files
 
 - **`ZanGei_v0.1_Panel.FCStd`** — editable native FreeCAD panel source, retained for future mechanical changes.

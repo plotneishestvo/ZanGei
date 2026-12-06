@@ -1,6 +1,6 @@
 # Prototype build notes
 
-**Status:** the complete module has not yet been assembled, calibrated or hardware-qualified. These are preparation notes, not a proven kit manual. Read the [architecture](ARCHITECTURE.md), [BOM](../bom/v0.1/BOM.md) and [panel fit notes](../mechanical/README.md) before building.
+**v0.1: one hand-built prototype produced dry and delayed audio. Advanced builders only.** Start with the [assembly guide](../assembly/v0.1/README.md) for the soldering sequence, access problems and placement maps. This is not a calibrated or qualified kit.
 
 ## Open the design
 
@@ -66,7 +66,7 @@ Pin numbers below are logical pad numbers, not a view through the opposite board
 
 ## Assembly and power precautions
 
-The board is mostly through-hole, but **Q601 (SOT-23), F603 (1206) and FB601 (1206)** are SMD. Opposite-face components and dense placement make solder access and trimmed-lead clearance important. Read the [per-reference solder-access review and sequencing notes](../schematics/assembly/README.md). Existing PTH/courtyard and silkscreen findings are not a claim of collision-free assembly. Plan access and loosely fit the stack/panel before permanently soldering panel parts. Plated-through holes connect their two rings through a copper barrel; solder from whichever face permits proper pad/lead wetting and hole fill, without routinely reheating both faces.
+The build is mostly through-hole; **Q601, F603 and FB601** on CORE are surface-mount. The [assembly guide](../assembly/v0.1/README.md) covers the order, raised trimmer and dual-pot clearance. Dry-fit the stack and panel before final soldering. The first prototype's soldered controls were slightly off-centre and the panel did not fit.
 
 J601 is a **16-pin Eurorack power connector on the rear of CORE**. Looking directly into that mounted connector with the PCB top up: key opening left, negative pair at the top. Check the actual ribbon/header; a keyed shell is not protection against a miswired cable.
 
@@ -80,12 +80,12 @@ J601 is a **16-pin Eurorack power connector on the rear of CORE**. Looking direc
 
 The module **requires bus +5 V** as well as ±12 V. A ten-conductor ribbon does not supply +5 V. There is no fitted local +12-to-5 V regulator. The +5 V PTC/MOSFET/bead path is not an overvoltage or reverse-current isolator. R603 is a 1k rail-to-ground bleed/load, not a series dropper: it draws nominally 5 mA/25 mW at 5 V and helps load clamp-injected current and discharge capacitance.
 
-Before any rack connection, verify cable continuity, polarity, shorts, solder bridges and isolation at metal mounting hardware. First powered commissioning needs an agreed current-limited/protected arrangement; measure local rails, current, temperature and jack DC voltages. Never use a valuable rack as an unprotected fault test. Clock amplitude/phase timing, bias, gain, feedback behaviour and audible performance still require measurement. Simulations and zero connectivity errors do not establish these.
+Before any rack connection, verify cable continuity, polarity, shorts, solder bridges and isolation at metal mounting hardware. Use a protected, current-limited setup for first power; check local rails, current, temperature and jack DC voltages. Do not use the rack as an unprotected fault test. First audio did not establish clock timing, calibrated bias or gain, noise, or feedback behaviour over the operating range.
 
 ## Fabrication
 
 Generate fresh **separate CORE and CONTROL** outputs from the current source after any geometry change. Preserve retained footprints, copper, filled zones, pad nets and hole patterns; check each derivative independently for local opens. The combined working file has intentional cross-board airwires, whereas each physical board should have none.
 
-The documented prototype fabrication baseline is OSH Park standard two-layer service, nominal 1.6 mm / 1 oz / ENIG. Important geometry: 0.2 mm minimum routed trace, 0.6/0.3 mm via copper/drill, and 0.15 mm minimum annular ring on narrow TO-92 pads. Supplier capability must be checked against these actual dimensions. A service requiring 0.30 mm component-hole annular rings is incompatible with these pads; changing surface finish alone does not resolve that. CONTROL has **12 plated routed slots**; both boards have **four 2.2 mm non-plated mounting holes**. Preserve slot plating and shape.
+The first build used OSH Park standard two-layer boards (nominal 1.6 mm / 1 oz / ENIG). Check any alternate fabricator against the actual geometry: 0.2 mm minimum routed trace, 0.6/0.3 mm via copper/drill, and 0.15 mm minimum annular ring on narrow TO-92 pads. CONTROL has **12 plated routed slots**; each board has **four 2.2 mm non-plated mounting holes**. Preserve slot plating and shape.
 
 Refill/save zones before native upload; OSH Park does not refill them. Inspect the vendor's outline, holes, slots, copper and mask previews. Panelization is possible under vendor-specific rules, but separate jobs avoid paying for this working layout's display gap. Three copies of each design provide three PCB sets. Do not order old generated packages after a footprint change. Generated manufacturing outputs are intentionally local-only and are not included as a tested release package in this repository.
